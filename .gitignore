@@ -1,0 +1,6 @@
+/target
+/static/katex
+/static/hljs
+/static/fonts/*.woff2
+/static/fonts/custom/*
+/lessons/.trash

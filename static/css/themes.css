@@ -1,0 +1,32 @@
+/* Each theme changes layout and typography */
+[data-style=wiki]{--theme-head:"lora",Georgia,serif}
+[data-style=wiki] h1,[data-style=wiki] h2{font-weight:400;border-bottom:1px solid var(--line);padding-bottom:4px}
+[data-style=wiki] .shelf{display:block}
+[data-style=wiki] .book{aspect-ratio:auto;min-height:0;background:none;color:var(--link);border-bottom:1px solid var(--line);border-radius:0;padding:10px 0}
+[data-style=wiki] .book small{color:var(--fg)}
+[data-style=wiki] .cover{background:none;color:var(--fg);padding:0;border-radius:0}
+[data-style=wiki] .toc{background:var(--card);border:1px solid var(--line);padding:10px 14px}
+[data-style=wiki] .box,[data-style=wiki] .codebox{border-radius:2px}
+[data-style=notebook]{--theme-head:"cairo",cursive}
+[data-style=notebook] body{background-image:repeating-linear-gradient(transparent 0 31px,var(--line) 31px 32px)}
+[data-style=notebook] main{border-inline-start:3px double #d9534f;margin-inline-start:max(10px,calc((100% - var(--width))/2))}
+[data-style=notebook] :is(.book,.cover){background:var(--card);color:var(--fg);border:2px solid var(--fg);border-top:14px solid hsl(var(--h) 60% 50%);border-radius:3px;box-shadow:4px 4px 0 var(--line)}
+[data-style=magazine]{--theme-head:"merriweather",Georgia,serif}
+[data-style=magazine] h1{font-size:2.8em;letter-spacing:-.03em;border-bottom:6px solid var(--fg);padding-bottom:12px}
+[data-style=magazine] .shelf{grid-template-columns:1fr;gap:4px}
+[data-style=magazine] .book{aspect-ratio:auto;min-height:150px;border-radius:0;padding:18px;background:hsl(var(--h) 55% 30%)}
+[data-style=magazine] .book b{font-size:2.2em}
+[data-style=magazine] article>p:first-of-type::first-letter{float:inline-start;font:700 3.4em/1 var(--user-head,var(--theme-head));padding-inline-end:8px}
+[data-style=terminal]{--theme-font:"jetbrains-mono",monospace;--theme-head:"jetbrains-mono",monospace}
+[data-style=terminal] *{border-radius:0!important}
+[data-style=terminal] .shelf{display:block}
+[data-style=terminal] :is(.book,.cover){background:none;color:var(--link);aspect-ratio:auto;min-height:0;padding:8px 0;display:block}
+[data-style=terminal] .book::before{content:"$ cd "}
+[data-style=terminal] .book small{display:block;color:var(--fg)}
+[data-style=terminal] h2::before{content:"## ";opacity:.5}
+[data-style=focus]{--theme-font:"lora",Georgia,serif}
+[data-style=focus] header{position:static;opacity:.6}
+[data-style=focus] h1{text-align:center;margin-block:48px}
+[data-style=focus] .shelf{display:block;text-align:center}
+[data-style=focus] .book{aspect-ratio:auto;min-height:0;background:none;color:var(--fg);align-items:center;padding:18px}
+[data-style=focus] .cover{background:none;color:var(--fg);text-align:center;padding:0}
