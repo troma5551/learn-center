@@ -4,7 +4,7 @@ const FONTS = { system: 'System', inter: 'Inter', lora: 'Lora', merriweather: 'M
 const SCHEMA = {
   General: [
     ['lang', 'Language', 'select', { en: 'English', ar: 'العربية', fr: 'Français', es: 'Español' }],
-    ['style', 'Theme', 'select', { library: 'Library', wiki: 'Encyclopedia', notebook: 'Notebook', magazine: 'Magazine', terminal: 'Terminal', focus: 'Focus' }],
+    ['style', 'Theme', 'select', { minimal: 'Minimal', library: 'Library', wiki: 'Encyclopedia', notebook: 'Notebook', magazine: 'Magazine', terminal: 'Terminal', focus: 'Focus' }],
     ['color', 'Colors', 'select', { auto: 'Auto', light: 'Light', dark: 'Dark', black: 'Black', sepia: 'Sepia', ocean: 'Ocean', forest: 'Forest' }],
     ['accent', 'Accent color', 'color'],
     ['layout', 'Library layout', 'select', { grid: 'Grid', list: 'List' }],
@@ -35,6 +35,10 @@ const SCHEMA = {
     ['paper', 'Background color', 'color'],
   ],
   Lessons: [
+    ['header', 'Header in lessons', 'checkbox'],
+    ['pager', 'Previous / next buttons', 'checkbox'],
+    ['favorite', 'Favorite button', 'checkbox'],
+    ['notes', 'My notes', 'checkbox'],
     ['toc', 'Table of contents', 'checkbox'],
     ['progress', 'Reading progress bar', 'checkbox'],
     ['wrap', 'Wrap long code lines', 'checkbox'],
@@ -42,11 +46,14 @@ const SCHEMA = {
     ['boxes', 'Highlight boxes', 'select', { tinted: 'Tinted', outline: 'Outline', plain: 'Plain' }],
   ],
 };
-const DEFAULTS = { lang: 'en', style: 'library', color: 'auto', accent: '#2747d9', layout: 'grid', motion: true, textFont: 'theme', headFont: 'theme',
-  codeFont: 'jetbrains-mono', size: '18', spacing: '1.8', gap: '1', width: '46', align: 'start', toc: true, progress: true, wrap: false, copy: true, boxes: 'tinted',
+const DEFAULTS = { lang: 'en', style: 'minimal', color: 'auto', accent: '#2747d9', layout: 'grid', motion: true, textFont: 'theme', headFont: 'theme',
+  codeFont: 'jetbrains-mono', size: '18', spacing: '1.8', gap: '1', width: '46', align: 'start', toc: false, progress: false, wrap: false, copy: false, header: false, pager: false, favorite: false, notes: false, boxes: 'tinted',
   weight: '400', word: '0', letter: '0', indent: '0', headScale: '1', codeSize: '0.85', lines: 'none', custom: false, ink: '#17202e', paper: '#ffffff' };
 let settings = { ...DEFAULTS };
 try { Object.assign(settings, JSON.parse(localStorage.settings || '{}')); } catch {}
+// learn-center.lua wins over the Settings page.
+const LOCKED = window.CONFIG?.settings || {};
+Object.assign(settings, LOCKED);
 
 function addFont(name, url, weight = '400') {
   document.fonts.add(new FontFace(name, `url("${url}")`, { weight, display: 'swap' }));
@@ -57,7 +64,7 @@ function apply() {
   const root = document.documentElement, s = settings, d = root.dataset;
   d.color = s.color === 'auto' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : s.color;
   for (const k of ['style', 'layout', 'boxes']) d[k] = s[k];
-  for (const k of ['motion', 'toc', 'progress', 'wrap', 'copy']) d[k] = s[k] ? 'on' : 'off';
+  for (const k of ['motion', 'toc', 'progress', 'wrap', 'copy', 'header', 'pager', 'favorite', 'notes']) d[k] = s[k] ? 'on' : 'off';
   const set = (name, value) => value ? root.style.setProperty(name, value) : root.style.removeProperty(name);
   const font = f => f === 'theme' ? '' : f === 'system' ? 'system-ui, sans-serif' : `"${f}", "noto-naskh-arabic", sans-serif`;
   root.lang = s.lang;
@@ -82,3 +89,4 @@ function apply() {
   d.lines = s.lines;
 }
 apply();
+document.head.append(Object.assign(document.createElement('style'), { textContent: window.CONFIG?.css || '' }));

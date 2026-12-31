@@ -24,6 +24,12 @@ pub fn handle(root: &Path, action: &str, args: &dyn Fn(&str) -> String, body: &[
     if action == "preview" {
         return Ok(render(&String::from_utf8_lossy(body)));
     }
+    if action == "config" {
+        let text = std::str::from_utf8(body).map_err(|_| "Not valid UTF-8.")?;
+        crate::config::evaluate(text).map_err(|e| e.to_string())?;
+        fs::write(root.join("learn-center.lua"), text).map_err(io)?;
+        return Ok(String::new());
+    }
     let (s, n) = (args("s"), args("n"));
     if !safe(&s) || (!n.is_empty() && !safe(&n)) {
         return Err("That name is not allowed.".into());

@@ -107,3 +107,22 @@ button.small{padding:2px 9px}
 article~textarea{font:inherit}
 article~button{margin-top:24px}
 article{padding-inline:6px;border-radius:8px}
+
+/* Minimal theme */
+[data-style=minimal] h1{font-weight:700;letter-spacing:-.02em}
+[data-style=minimal] .shelf{display:block}
+[data-style=minimal] :is(.book,.cover){aspect-ratio:auto;min-height:0;background:none;color:var(--fg);border-radius:0;padding:16px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:row;justify-content:space-between;align-items:baseline}
+
+/* Quiet lesson view: only the text until the menu is opened */
+body.lesson:not(.open) main>nav:not(.pager),body.lesson:not(.open) #reader{display:none}
+body.lesson:not(.open)[class] header{display:none}
+[data-header=on] body.lesson:not(.open)[class] header{display:flex}
+body.lesson:not(.open) main{padding-top:24px}
+html:not([data-pager=on]) body.lesson:not(.open) .pager{display:none}
+html:not([data-favorite=on]) body.lesson:not(.open) article~button:not(#menu){display:none}
+html:not([data-notes=on]) body.lesson:not(.open) article~:is(h3,textarea){display:none}
+#menu{position:fixed;inset-inline-end:10px;bottom:10px;opacity:.25;border-radius:99px;z-index:4}
+#menu:focus-visible,body.open #menu{opacity:1}
+textarea.code{min-height:60vh;font:14px/1.6 var(--code),monospace;white-space:pre}
+#status{color:#d64545;white-space:pre-wrap}
+.locked{opacity:.5}

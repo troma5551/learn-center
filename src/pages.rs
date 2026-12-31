@@ -106,3 +106,12 @@ pub fn search(lessons: &Path, query: &str) -> Vec<u8> {
     }
     page("Search", &format!("<nav>{BACK}</nav>{SEARCH}{items}"))
 }
+
+pub fn config(text: &str) -> Vec<u8> {
+    page("Config", &format!(
+        "<nav>{BACK}<a href=\"/settings\" data-t=\"Settings\">Settings</a></nav><h1>learn-center.lua</h1>\
+         <textarea id=\"config\" class=\"code\" spellcheck=\"false\" dir=\"ltr\">\n{}</textarea>\
+         <p class=\"tools\"><button id=\"apply\" class=\"primary\" data-t=\"Save\">Save</button></p><pre id=\"status\"></pre>",
+        escape(text)
+    ))
+}

@@ -1,5 +1,6 @@
 //! learn-Center: a local, offline lesson library.
 mod api;
+mod config;
 mod library;
 mod pages;
 mod util;
@@ -84,6 +85,8 @@ fn route(root: &Path, url: &str) -> Option<(&'static str, Vec<u8>)> {
         ["fonts"] => Some((TEXT, library_fonts(root).into_bytes())),
         ["files", s] => Some((TEXT, files(&lessons.join(s)).into_bytes())),
         ["raw", s, n] if n.ends_with(".md") => fs::read(lessons.join(s).join(n)).ok().map(|b| (TEXT, b)),
+        ["config.js"] => Some(("text/javascript; charset=utf-8", config::script(root).into_bytes())),
+        ["config"] => Some(html(pages::config(&config::file(root)))),
         ["static", rest @ ..] => file(join(root.join("static"), rest)),
         ["edit", s] => pages::editor(&lessons, s, "").map(html),
         ["edit", s, n] => pages::editor(&lessons, s, n).map(html),

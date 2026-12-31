@@ -11,11 +11,13 @@ function control([key, label, type, a, b, c]) {
   input.dataset.set = key;
   if (type === 'checkbox') input.checked = settings[key]; else input.value = settings[key];
   input.oninput = () => { settings[key] = type === 'checkbox' ? input.checked : input.value; save(); };
+  if (key in LOCKED) { input.disabled = true; wrap.title = 'Set in learn-center.lua'; wrap.classList.add('locked'); }
   wrap.append(text, input);
   return wrap;
 }
 function save() {
   try { localStorage.settings = JSON.stringify(settings); } catch {}
+  Object.assign(settings, LOCKED);
   apply();
   translate(document);
 }
