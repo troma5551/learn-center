@@ -30,7 +30,7 @@ function build(panel) {
   const kind = panel.dataset.panel;
   panel.textContent = '';
   for (const [title, fields] of Object.entries(SCHEMA)) {
-    const shown = fields.filter(f => kind === 'all' || (kind === 'home' ? ['style', 'color'] : ['size', 'spacing', 'textFont', 'color', 'width']).includes(f[0]));
+    const shown = fields.filter(f => kind === 'all' || (kind === 'home' ? ['style', 'color'] : ['size', 'spacing', 'gap', 'width', 'align', 'textFont', 'color', ...SCHEMA['Text design'].map(x => x[0])]).includes(f[0]));
     if (!shown.length) continue;
     const group = document.createElement(kind === 'all' ? 'fieldset' : 'div');
     group.className = 'toolbar';

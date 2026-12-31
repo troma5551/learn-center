@@ -31,6 +31,26 @@ pub fn handle(root: &Path, action: &str, args: &dyn Fn(&str) -> String, body: &[
     let lessons = root.join("lessons");
     let dir = lessons.join(&s);
     match action {
+        "rename-subject" => {
+            let to = args("to");
+            if !safe(&to) || lessons.join(&to).exists() {
+                return Err("That name is not allowed or already exists.".into());
+            }
+            fs::rename(&dir, lessons.join(&to)).map_err(io)?;
+            Ok(format!("/l/{}", encode(&to)))
+        }
+        "rename-lesson" => {
+            let title = args("to").replace(['\r', '\n'], " ");
+            let text = fs::read_to_string(dir.join(&n)).map_err(io)?;
+            let mut lines: Vec<String> = text.trim_start_matches('\u{feff}').lines().map(str::to_string).collect();
+            match lines.iter().position(|l| l.starts_with("# ")) {
+                Some(i) => lines[i] = format!("# {title}"),
+                None => lines.insert(0, format!("# {title}\n")),
+            }
+            fs::write(dir.join(&n), lines.join("\n") + "\n").map_err(io)?;
+            Ok(String::new())
+        }
+        "move" => reorder(&dir, &n, args("to") == "up"),
         "subject" => {
             fs::create_dir(&dir).map_err(io)?;
             Ok(format!("/l/{}", encode(&s)))
@@ -79,4 +99,31 @@ pub fn handle(root: &Path, action: &str, args: &dyn Fn(&str) -> String, body: &[
         }
         _ => Err("Unknown action.".into()),
     }
+}
+
+/// Swaps a lesson with its neighbor and renumbers the files.
+/// Returns one `old<TAB>new` line for each renamed lesson.
+fn reorder(dir: &Path, name: &str, up: bool) -> Outcome {
+    let old = list(dir, false);
+    let i = old.iter().position(|n| n == name).ok_or("Lesson not found.")?;
+    let j = if up { i.saturating_sub(1) } else { (i + 1).min(old.len() - 1) };
+    let mut order = old.clone();
+    order.swap(i, j);
+    let new: Vec<String> = order
+        .iter()
+        .enumerate()
+        .map(|(k, n)| {
+            let rest = n.trim_start_matches(|c: char| c.is_ascii_digit()).trim_start_matches('-');
+            let rest = if rest == "md" || rest == ".md" { "lesson.md" } else { rest };
+            format!("{:02}-{rest}", k + 1)
+        })
+        .collect();
+    // Two passes, so that no file is overwritten on the way.
+    for (k, n) in order.iter().enumerate() {
+        fs::rename(dir.join(n), dir.join(format!(".move-{k}"))).map_err(io)?;
+    }
+    for (k, n) in new.iter().enumerate() {
+        fs::rename(dir.join(format!(".move-{k}")), dir.join(n)).map_err(io)?;
+    }
+    Ok(order.iter().zip(&new).map(|(a, b)| format!("{}\t{}", encode(a), encode(b))).collect::<Vec<_>>().join("\n"))
 }

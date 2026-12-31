@@ -82,6 +82,8 @@ fn route(root: &Path, url: &str) -> Option<(&'static str, Vec<u8>)> {
         [] => Some(html(pages::home(&lessons))),
         ["settings"] => Some(html(pages::page("Settings", "<nav><a href=\"/\" data-t=\"Library\">Library</a></nav><h1 data-t=\"Settings\">Settings</h1><div data-panel=\"all\"></div>"))),
         ["fonts"] => Some((TEXT, library_fonts(root).into_bytes())),
+        ["files", s] => Some((TEXT, files(&lessons.join(s)).into_bytes())),
+        ["raw", s, n] if n.ends_with(".md") => fs::read(lessons.join(s).join(n)).ok().map(|b| (TEXT, b)),
         ["static", rest @ ..] => file(join(root.join("static"), rest)),
         ["edit", s] => pages::editor(&lessons, s, "").map(html),
         ["edit", s, n] => pages::editor(&lessons, s, n).map(html),
@@ -90,6 +92,17 @@ fn route(root: &Path, url: &str) -> Option<(&'static str, Vec<u8>)> {
         ["l", rest @ ..] => file(join(lessons, rest)),
         _ => None,
     }
+}
+
+/// Lessons and images of one subject, used for exporting.
+fn files(dir: &Path) -> String {
+    let mut out = library::list(dir, false);
+    for e in fs::read_dir(dir.join("images")).into_iter().flatten().flatten() {
+        if let Ok(name) = e.file_name().into_string() {
+            out.push(format!("images/{name}"));
+        }
+    }
+    out.join("\n")
 }
 
 /// Fonts the user added to static/fonts/custom.

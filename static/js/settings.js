@@ -22,6 +22,18 @@ const SCHEMA = {
     ['width', 'Page width', 'range', 30, 70, 2],
     ['align', 'Alignment', 'select', { start: 'Start', justify: 'Justified' }],
   ],
+  'Text design': [
+    ['weight', 'Font weight', 'select', { 400: 'Normal', 500: 'Medium', 700: 'Bold' }],
+    ['word', 'Word spacing', 'range', 0, 0.6, 0.05],
+    ['letter', 'Letter spacing', 'range', 0, 0.15, 0.01],
+    ['indent', 'First line indent', 'range', 0, 3, 0.5],
+    ['headScale', 'Heading size', 'range', 0.8, 1.5, 0.1],
+    ['codeSize', 'Code size', 'range', 0.6, 1.2, 0.05],
+    ['lines', 'Line guides', 'select', { none: 'None', ruled: 'Ruled', stripes: 'Stripes' }],
+    ['custom', 'Use my text colors', 'checkbox'],
+    ['ink', 'Text color', 'color'],
+    ['paper', 'Background color', 'color'],
+  ],
   Lessons: [
     ['toc', 'Table of contents', 'checkbox'],
     ['progress', 'Reading progress bar', 'checkbox'],
@@ -31,7 +43,8 @@ const SCHEMA = {
   ],
 };
 const DEFAULTS = { lang: 'en', style: 'library', color: 'auto', accent: '#2747d9', layout: 'grid', motion: true, textFont: 'theme', headFont: 'theme',
-  codeFont: 'jetbrains-mono', size: '18', spacing: '1.8', gap: '1', width: '46', align: 'start', toc: true, progress: true, wrap: false, copy: true, boxes: 'tinted' };
+  codeFont: 'jetbrains-mono', size: '18', spacing: '1.8', gap: '1', width: '46', align: 'start', toc: true, progress: true, wrap: false, copy: true, boxes: 'tinted',
+  weight: '400', word: '0', letter: '0', indent: '0', headScale: '1', codeSize: '0.85', lines: 'none', custom: false, ink: '#17202e', paper: '#ffffff' };
 let settings = { ...DEFAULTS };
 try { Object.assign(settings, JSON.parse(localStorage.settings || '{}')); } catch {}
 
@@ -58,5 +71,14 @@ function apply() {
   set('--gap', s.gap + 'em');
   set('--width', s.width + 'rem');
   set('--align', s.align);
+  set('--weight', s.weight);
+  set('--word', s.word + 'em');
+  set('--letter', s.letter + 'em');
+  set('--indent', s.indent + 'em');
+  set('--head-scale', s.headScale);
+  set('--code-size', s.codeSize + 'em');
+  set('--ink', s.custom ? s.ink : '');
+  set('--paper', s.custom ? s.paper : '');
+  d.lines = s.lines;
 }
 apply();

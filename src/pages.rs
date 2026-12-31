@@ -22,7 +22,7 @@ pub fn home(lessons: &Path) -> Vec<u8> {
         })
         .collect();
     page("Library", &format!(
-        "<h1 class=\"hero\" data-t=\"Your library\">Your library</h1>{SEARCH}<div class=\"shelf\">{books}</div><p class=\"tools\"><button data-action=\"new-subject\" data-t=\"New subject\">New subject</button></p>"
+        "<h1 class=\"hero\" data-t=\"Your library\">Your library</h1>{SEARCH}<div class=\"shelf\">{books}</div><section id=\"favorites\"></section><p class=\"tools\"><button data-action=\"new-subject\" data-t=\"New subject\">New subject</button><label class=\"button\"><span data-t=\"Import subject\">Import subject</span><input type=\"file\" id=\"import-pack\" accept=\".json\" hidden></label></p>"
     ))
 }
 
@@ -40,6 +40,7 @@ pub fn subject(lessons: &Path, subject: &str) -> Option<Vec<u8>> {
         "<nav>{BACK}</nav><h1 class=\"cover\" style=\"--h:{}\">{}</h1><ol class=\"contents\">{items}</ol>\
          <p class=\"tools\" data-subject=\"{}\"><a class=\"button\" href=\"/edit/{s}\" data-t=\"Add lesson\">Add lesson</a>\
          <label class=\"button\"><span data-t=\"Import files\">Import files</span><input type=\"file\" id=\"import\" accept=\".md\" multiple hidden></label>\
+         <button id=\"export\" data-t=\"Export subject\">Export subject</button><button id=\"rename\" data-t=\"Rename subject\">Rename subject</button>\
          <button class=\"danger\" data-action=\"delete-subject\" data-t=\"Delete subject\">Delete subject</button></p>",
         hue(subject), escape(subject), escape(subject)
     )))

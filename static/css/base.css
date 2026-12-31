@@ -91,3 +91,19 @@ button.primary{background:var(--link);border-color:var(--link);color:var(--bg);f
 .danger{color:#d64545}
 #text{min-height:55vh;font:15px/1.6 var(--code),monospace;resize:vertical}
 nav .end{margin-inline-start:auto}
+
+/* Text design */
+article{font-weight:var(--weight);word-spacing:var(--word);letter-spacing:var(--letter);color:var(--ink,inherit);background-color:var(--paper,transparent)}
+article p{text-indent:var(--indent)}
+article h1{font-size:calc(2em * var(--head-scale))}
+article h2{font-size:calc(1.5em * var(--head-scale))}
+article h3{font-size:calc(1.17em * var(--head-scale))}
+pre{font-size:var(--code-size)}
+[data-lines=ruled] article :is(p,li){background-image:linear-gradient(transparent calc(100% - 1px),var(--line) 0);background-size:100% 1lh}
+[data-lines=stripes] article :is(p,li){background-image:linear-gradient(transparent 50%,#8882 0);background-size:100% 2lh}
+#reader{max-height:45vh;overflow:auto}
+.contents li{flex-wrap:wrap}
+button.small{padding:2px 9px}
+article~textarea{font:inherit}
+article~button{margin-top:24px}
+article{padding-inline:6px;border-radius:8px}

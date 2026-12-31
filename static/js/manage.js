@@ -24,11 +24,13 @@ const actions = {
     const name = prompt(t('New subject'));
     if (name?.trim()) location.href = await send('subject', { s: name.trim() });
   },
-  'delete-subject': async () => { if (confirm(`${t('Delete subject')}: ${subject}?`)) location.href = await send('delete', { s: subject }); },
+  'delete-subject': async () => { if (!confirm(`${t('Delete subject')}: ${subject}?`)) return; const url = await send('delete', { s: subject }); migrate(`/l/${encodeURIComponent(subject)}/`, null); location.href = url; },
   'delete-lesson': async () => {
     if (!confirm(`${t('Delete')}?`)) return;
     dirty = false;
-    location.href = await send('delete', { s: subject, n: editor.dataset.name });
+    const url = await send('delete', { s: subject, n: editor.dataset.name });
+    migrate(url + '/' + encodeURIComponent(editor.dataset.name), null);
+    location.href = url;
   },
   save: async () => {
     const url = await send('save', { s: subject, n: editor.dataset.name }, area.value);
