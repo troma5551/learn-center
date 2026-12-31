@@ -1,5 +1,18 @@
 // Turns rendered Markdown into boxes, code blocks, math and a table of contents.
 function enhance(article) {
+// An svg (or xml) code block that holds <svg> is drawn as a picture.
+// It is shown through <img>, so scripts inside it never run.
+article.querySelectorAll('pre code.language-svg, pre code.language-xml').forEach(code => {
+  let svg = code.textContent.trim().replace(/^<\?xml[^>]*>\s*/, '');
+  if (!svg.startsWith('<svg')) return;
+  if (!svg.includes('xmlns=')) svg = svg.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+  const picture = document.createElement('img');
+  picture.alt = svg.match(/<title>([^<]*)<\/title>/)?.[1] || 'Drawing';
+  picture.className = 'drawing';
+  picture.onerror = () => picture.replaceWith(Object.assign(document.createElement('p'), { textContent: 'This SVG has an error.' }));
+  picture.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  code.parentElement.replaceWith(picture);
+});
 article.querySelectorAll('blockquote').forEach(box => {
   const p = box.querySelector('p'), first = p && p.firstChild;
   const m = first && first.nodeType === 3 && first.textContent.match(/^\[!(LAW|NOTE|IMPORTANT|EXAMPLE|WARNING)\]\s*/i);

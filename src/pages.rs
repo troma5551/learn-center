@@ -70,14 +70,14 @@ pub fn editor(lessons: &Path, subject: &str, name: &str) -> Option<Vec<u8>> {
         return None;
     }
     let text = if name.is_empty() { "# Lesson title\n\n".to_string() } else { fs::read_to_string(dir.join(name)).ok()? };
-    let inserts: String = ["Law", "Note", "Example", "Warning", "Code", "Math"]
+    let inserts: String = ["Law", "Note", "Example", "Warning", "Code", "Math", "Table", "SVG"]
         .iter()
         .map(|k| format!("<button data-insert=\"{k}\" data-t=\"{k}\">{k}</button>"))
         .collect();
     let delete = if name.is_empty() { "" } else { "<button class=\"danger\" data-action=\"delete-lesson\" data-t=\"Delete\">Delete</button>" };
     Some(page("Editor", &format!(
         "<nav>{BACK}<a href=\"/l/{}\">{}</a></nav><div id=\"editor\" data-subject=\"{}\" data-name=\"{}\">\
-         <p class=\"tools\">{inserts}<label class=\"button\"><span data-t=\"Image\">Image</span><input type=\"file\" id=\"image\" accept=\"image/*\" hidden></label></p>\
+         <p class=\"tools\">{inserts}<label class=\"button\"><span data-t=\"Image\">Image</span><input type=\"file\" id=\"image\" accept=\"image/*,.svg,.xml\" hidden></label></p>\
          <textarea id=\"text\" dir=\"auto\" spellcheck=\"false\">\n{}</textarea>\
          <p class=\"tools\"><button class=\"primary\" data-action=\"save\" data-t=\"Save\">Save</button><button data-action=\"preview\" data-t=\"Preview\">Preview</button>{delete}</p></div><article id=\"preview\"></article>",
         encode(subject), escape(subject), escape(subject), escape(name), escape(&text)

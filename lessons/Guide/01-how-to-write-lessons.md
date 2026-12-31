@@ -1,22 +1,20 @@
 # How to write lessons
 
-## In the app
+## Three steps
 
-Open a subject, tap **Add lesson**, write, tap **Preview**, then **Save**. To change a lesson, open it and tap **Edit**. You can also **Import files** (`.md`).
+1. Open a subject and tap **Add lesson** (to change one, open it, tap `⋯`, then **Edit**).
+2. Write. The preview below updates by itself.
+3. Tap **Save**.
 
-## The first line
+The buttons above the editor insert ready examples, so you don't have to memorize anything.
 
-Start with `# Your title`. Use `##` and `###` for sections; two or more create a table of contents.
-
-## Text
+## Basics
 
 ```markdown
+# Lesson title
+## Section
 **bold**  *italic*  `code`
 - list item
-1. numbered item
-| Name | Value |
-|---|---|
-| a | 1 |
 ```
 
 ## Code
@@ -32,10 +30,10 @@ int x = 5;
 ```markdown
 Inline: $v = v_0 + at$
 Block: $$F = ma$$
-Reaction: $$\ce{H2 + Cl2 -> 2HCl}$$
+Reaction: $$\ce{2H2 + O2 -> 2H2O}$$
 ```
 
-## Highlight boxes
+## Boxes
 
 ```markdown
 > [!LAW]
@@ -44,6 +42,34 @@ Reaction: $$\ce{H2 + Cl2 -> 2HCl}$$
 
 Types: `LAW`, `NOTE`, `IMPORTANT`, `EXAMPLE`, `WARNING`.
 
-## Images
+## Drawings (SVG, an XML format)
 
-Tap **Image** in the editor. The file is stored in the subject's `images` folder.
+Tap **SVG**, or write:
+
+````markdown
+```svg
+<svg viewBox="0 0 200 100">
+  <title>A triangle</title>
+  <polygon points="100,10 180,90 20,90" fill="#4f8cff"/>
+</svg>
+```
+````
+
+It looks like this:
+
+```svg
+<svg viewBox="0 0 200 100">
+  <title>A triangle</title>
+  <polygon points="100,10 180,90 20,90" fill="#4f8cff"/>
+</svg>
+```
+
+To add a picture file (`.png`, `.jpg`, `.svg`), tap **Image**.
+
+## Customize
+
+Open **Lua** to change the look, or **Settings** for simple switches.
+
+## Challenge
+
+Create a subject and write one lesson that has a title, a `LAW` box and a drawing.

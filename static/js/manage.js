@@ -10,15 +10,34 @@ const area = document.getElementById('text');
 const subject = editor?.dataset.subject || document.querySelector('[data-subject]')?.dataset.subject;
 let dirty = false;
 if (area) {
-  area.oninput = () => dirty = true;
+  let timer;
+  area.oninput = () => {
+    dirty = true;
+    // Update the preview shortly after typing stops.
+    clearTimeout(timer);
+    timer = setTimeout(() => draw().catch(() => {}), 700);
+  };
   addEventListener('beforeunload', e => { if (dirty) e.preventDefault(); });
 }
 function insert(text) {
   area.setRangeText(text, area.selectionStart, area.selectionEnd, 'end');
   area.focus();
-  dirty = true;
+  area.oninput();
 }
-const SNIPPETS = { Code: '\n```c\n\n```\n', Math: '\n$$\nF = ma\n$$\n' };
+const SNIPPETS = {
+  SVG: '\n```svg\n<svg viewBox="0 0 200 100">\n  <title>Circle</title>\n  <circle cx="100" cy="50" r="40" fill="#4f8cff"/>\n</svg>\n```\n',
+  Table: '\n| Name | Value |\n|---|---|\n| a | 1 |\n',
+  Code: '\n```c\n\n```\n', Math: '\n$$\nF = ma\n$$\n' };
+let version = 0;
+async function draw() {
+  const current = ++version;
+  const html = await send('preview', {}, area.value);
+  if (current !== version) return; // a newer preview is on the way
+  const view = document.getElementById('preview');
+  view.innerHTML = html;
+  enhance(view);
+  translate(view);
+}
 const actions = {
   'new-subject': async () => {
     const name = prompt(t('New subject'));
@@ -38,11 +57,8 @@ const actions = {
     location.href = url;
   },
   preview: async () => {
-    const view = document.getElementById('preview');
-    view.innerHTML = await send('preview', {}, area.value);
-    enhance(view);
-    translate(view);
-    view.scrollIntoView();
+    await draw();
+    document.getElementById('preview').scrollIntoView();
   },
 };
 document.querySelectorAll('[data-action]').forEach(b => b.onclick = () => actions[b.dataset.action]().catch(() => {}));
@@ -52,7 +68,7 @@ document.querySelectorAll('[data-insert]').forEach(b => b.onclick = () => {
 });
 document.getElementById('image')?.addEventListener('change', async e => {
   const file = e.target.files[0];
-  if (file) insert(`\n![](${await send('image', { s: subject, n: file.name }, file)})\n`);
+  if (file) insert(`\n![](${await send('image', { s: subject, n: file.name.replace(/\.xml$/i, '.svg') }, file)})\n`);
   e.target.value = '';
 });
 document.getElementById('import')?.addEventListener('change', async e => {

@@ -3,10 +3,12 @@
 A small, offline lesson library that runs on your own device (Termux or Linux) and opens in the browser.
 
 ## Features
-- Create, edit, preview, import and delete lessons in the browser
-- Markdown with code highlighting, math, chemistry and highlight boxes
-- Six themes, several color sets, custom fonts, reading settings
-- Interface in English, Arabic, French and Spanish
+- Write lessons in the browser with a live preview
+- Code highlighting, math, chemistry, highlight boxes and SVG drawings
+- A quiet reading view, favorites, notes, reordering
+- Export and import subjects to share them
+- Settings page and a Lua config (`learn-center.lua`)
+- English, Arabic, French and Spanish interface
 
 ## Install
 ```bash
